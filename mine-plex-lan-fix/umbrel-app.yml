@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mine-plex-lan-fix
 category: networking
 name: Plex LAN Fix
-version: "1.0.0"
+version: "1.0.1"
 tagline: Lets Apple TV and iPhone Plex apps reach Plex on your home network
 icon: https://getumbrel.github.io/umbrel-apps-gallery/plex/icon.svg
 description: >-
