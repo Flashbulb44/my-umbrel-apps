@@ -1,0 +1,40 @@
+version: "3.7"
+ 
+services:
+  fix:
+    image: alpine:3.22
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+    stop_grace_period: 15s
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache nftables >/dev/null || { echo "could not install nftables"; sleep 60; exit 1; }
+ 
+        has_rule() { nft list chain inet plex_lan_fix prerouting 2>/dev/null | grep -q 'redirect to :32400'; }
+        apply() {
+          nft add table inet plex_lan_fix
+          nft add chain inet plex_lan_fix prerouting '{ type nat hook prerouting priority dstnat - 10; policy accept; }'
+          nft flush chain inet plex_lan_fix prerouting
+          nft add rule inet plex_lan_fix prerouting 'fib daddr type local iifname != "lo" tcp dport 32400 redirect to :32400'
+        }
+        cleanup() { nft delete table inet plex_lan_fix 2>/dev/null; echo "Plex LAN fix removed"; exit 0; }
+        trap cleanup TERM INT
+ 
+        mkdir -p /www
+        httpd -p 8745 -h /www
+ 
+        while true; do
+          has_rule || { apply && echo "Plex LAN fix applied $$(date)"; }
+          if has_rule; then fix="ON"; else fix="OFF (could not apply, see app logs)"; fi
+          if nft list table inet umbrel_lan_ingress 2>/dev/null | grep -q 'dport 32400 redirect'; then
+            need="Umbrel still intercepts Plex's port 32400, so keep this app installed."
+          else
+            need="Umbrel no longer intercepts port 32400. Uninstall this app and test Plex on the Apple TV."
+          fi
+          printf '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Plex LAN Fix</title><body style="font-family:sans-serif;max-width:40em;margin:2em auto;padding:0 1em;background:#111;color:#eee"><h1>Plex LAN Fix</h1><p>Fix: <b>%s</b></p><p>%s</p><p style="color:#999">Checked %s. To remove: uninstall this app in Umbrel. The rule is removed automatically.</p></body>' "$$fix" "$$need" "$$(date)" > /www/index.html
+          sleep 60 & wait $$!
+        done
+ 
