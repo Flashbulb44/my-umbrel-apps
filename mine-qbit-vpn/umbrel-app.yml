@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mine-qbit-vpn
 category: networking
 name: qBittorrent VPN
-version: "1.0.0"
+version: "1.0.1"
 tagline: qBittorrent routed through ProtonVPN
 icon: https://getumbrel.github.io/umbrel-apps-gallery/qbittorrent/icon.svg
 description: >-
