@@ -1,0 +1,26 @@
+manifestVersion: 1.1
+id: mine-qbit-vpn
+category: networking
+name: qBittorrent VPN
+version: "1.0.0"
+tagline: qBittorrent routed through ProtonVPN
+icon: https://getumbrel.github.io/umbrel-apps-gallery/qbittorrent/icon.svg
+description: >-
+  qBittorrent inside Gluetun's network. All torrent traffic goes
+  through ProtonVPN. If the tunnel drops, qBittorrent goes offline.
+releaseNotes: ""
+developer: Gluetun and qBittorrent
+website: https://github.com/qdm12/gluetun
+dependencies: []
+repo: https://github.com/Flashbulb44/my-umbrel-apps
+support: https://github.com/Flashbulb44/my-umbrel-apps/issues
+port: 8742
+gallery: []
+path: ""
+defaultUsername: "admin"
+defaultPassword: ""
+torOnly: false
+permissions:
+  - STORAGE_DOWNLOADS
+submitter: Flashbulb44
+submission: https://github.com/Flashbulb44/my-umbrel-apps
