@@ -1,0 +1,30 @@
+manifestVersion: 1.1
+id: mine-plex-lan-fix
+category: networking
+name: Plex LAN Fix
+version: "1.0.0"
+tagline: Lets Apple TV and iPhone Plex apps reach Plex on your home network
+icon: https://getumbrel.github.io/umbrel-apps-gallery/plex/icon.svg
+description: >-
+  umbrelOS 2.0 puts its own HTTPS layer in front of Plex's port 32400. Apple's
+  Plex apps connect without a server name, so they get Umbrel's certificate
+  and show the server as unavailable (getumbrel/umbrel issue #2264).
+  This app adds one firewall rule, in its own table, so traffic to port 32400
+  goes straight to Plex. Uninstalling the app removes the rule again.
+  Open the app to see whether the fix is still needed.
+releaseNotes: ""
+developer: Flashbulb44
+website: https://github.com/getumbrel/umbrel/issues/2264
+dependencies: []
+repo: https://github.com/Flashbulb44/my-umbrel-apps
+support: https://github.com/Flashbulb44/my-umbrel-apps/issues
+port: 8745
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+permissions: []
+submitter: Flashbulb44
+submission: https://github.com/Flashbulb44/my-umbrel-apps
+ 
