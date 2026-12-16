@@ -14,7 +14,7 @@ environment:
       public key, not a secret.
 category: bitcoin
 name: Jade PIN Oracle
-version: "4ee0e8a-2"
+version: "1.1"
 tagline: Your own blind PIN oracle for Blockstream Jade
 icon: https://raw.githubusercontent.com/Flashbulb44/my-umbrel-apps/main/mine-jade-pin/icon.png
 description: >-
