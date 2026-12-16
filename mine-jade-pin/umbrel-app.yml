@@ -35,6 +35,7 @@ description: >-
   Filiprogrammer/SimpleJadePinServer, with a patch that refuses to replace
   a missing key.
 releaseNotes: >-
+  Version 1.1 = upstream commit 4ee0e8a, image build 4ee0e8a-2.
   Same server code (commit 4ee0e8a). The image now uses the newer Python
   base image on Alpine 3.25.1, which fixes 7 known krb5-libs
   vulnerabilities. Your key and PIN records are kept.
