@@ -1,0 +1,7 @@
+# Allowlist: only these four files may reach the build.
+# key_data, keys, PIN records and anything else stay out.
+*
+!Dockerfile
+!SHA256SUMS
+!fail-closed-key.patch
+!apply_patch.py

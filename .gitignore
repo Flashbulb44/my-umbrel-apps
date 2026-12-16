@@ -1,0 +1,7 @@
+# Jade PIN oracle: its keys and PIN records must never be committed.
+# Only the empty placeholder in the app's data folder is allowed.
+**/key_data/*
+!**/key_data/.gitkeep
+*.key
+*.pin
+*.pem

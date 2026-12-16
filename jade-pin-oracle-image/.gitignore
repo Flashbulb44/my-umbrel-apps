@@ -1,0 +1,6 @@
+# Oracle secrets must never be committed
+key_data/
+**/key_data/
+*.key
+*.pin
+*.pem
