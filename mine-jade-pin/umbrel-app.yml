@@ -1,0 +1,50 @@
+manifestVersion: 2.0
+id: mine-jade-pin
+storage:
+  dataRoot: data
+environment:
+  - name: EXPECTED_PUBLIC_KEY
+    services:
+      - server
+    note: >-
+      Recommended after the first start: paste this oracle's public key
+      (66 characters, shown in the app's log and in the pubkey field of the
+      Oracle QR page). The server then
+      refuses to start if its key is ever missing or replaced. This is a
+      public key, not a secret.
+category: bitcoin
+name: Jade PIN Oracle
+version: "4ee0e8a-1"
+tagline: Your own blind PIN oracle for Blockstream Jade
+icon: https://raw.githubusercontent.com/Flashbulb44/my-umbrel-apps/main/mine-jade-pin/icon.png
+description: >-
+  Important: pointing a Jade at this oracle requires resetting the Jade,
+  which deletes the wallet on it. Test with an empty wallet first, and only
+  move a real wallet after you have tested your recovery phrase and
+  passphrase.
+
+
+  If this app's data is lost, the Jade cannot be unlocked and must be
+  restored from its recovery phrase. Uninstalling the app deletes that data.
+  Keep Umbrel backups on.
+
+
+  A self-hosted blind PIN oracle for Blockstream Jade, used with QR PIN
+  Unlock. The oracle never learns your PIN or your keys. Packaged from
+  hobbesd/SimpleJadePinServer commit 4ee0e8a, a fork of
+  Filiprogrammer/SimpleJadePinServer, with a patch that refuses to replace
+  a missing key.
+releaseNotes: ""
+developer: hobbesd and Filiprogrammer
+website: https://github.com/hobbesd/SimpleJadePinServer
+dependencies: []
+repo: https://github.com/hobbesd/SimpleJadePinServer
+support: https://github.com/Flashbulb44/my-umbrel-apps/issues
+port: 8743
+gallery: []
+path: ""
+requiresHttps: true
+defaultUsername: ""
+defaultPassword: ""
+submitter: Flashbulb44
+submission: https://github.com/Flashbulb44/my-umbrel-apps

@@ -1,0 +1,38 @@
+version: "3.7"
+
+services:
+  # Routing only: umbrelOS sends https://umbrel.local:8743 to the server
+  # below and asks for the Umbrel login first. No proxy container runs.
+  app_proxy:
+    environment:
+      APP_HOST: mine-jade-pin_server_1
+      APP_PORT: 4443
+
+  server:
+    # Built from reviewed commit 4ee0e8a + fail-closed key patch.
+    # Pinned by digest (GitHub Actions run 49751814238); never a moving tag.
+    image: ghcr.io/flashbulb44/jade-pin-oracle:4ee0e8a-1@sha256:98b3a3771029ed95592bf2f52d1ba89f367136b40292170aff753403dfbb6a09
+    user: "1000:1000"
+    restart: on-failure
+    # No "ports:" on purpose: publishing 4443 would bypass the Umbrel login
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    environment:
+      # Only one Jade is expected; caps how many PIN records can be created
+      MAX_PIN_FILES: "5"
+      # Set in the app's settings after the first start (see description)
+      EXPECTED_PUBLIC_KEY: ""
+    volumes:
+      # The only writable mount: this app's own key and PIN records
+      - ${APP_DATA_DIR}/data/key_data:/app/key_data
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
