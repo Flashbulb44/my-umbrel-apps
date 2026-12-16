@@ -10,8 +10,8 @@ services:
 
   server:
     # Built from reviewed commit 4ee0e8a + fail-closed key patch.
-    # Pinned by digest (Flashbulb44/jade-pin-oracle-image, Actions run 49753474804); never a moving tag.
-    image: ghcr.io/flashbulb44/jade-pin-oracle:4ee0e8a-1@sha256:23a2775313d2bb33d6bde2ceb15bdf2638cc21411fa4d9ac970dae7494857535
+    # Pinned by digest (Flashbulb44/jade-pin-oracle-image, Actions run 49754818642); never a moving tag.
+    image: ghcr.io/flashbulb44/jade-pin-oracle:4ee0e8a-2@sha256:0f06a1f8adaaa76d09820a03b4abd907e57668d48c78d8cbb3c84f14aa34d6fe
     user: "1000:1000"
     restart: on-failure
     # No "ports:" on purpose: publishing 4443 would bypass the Umbrel login

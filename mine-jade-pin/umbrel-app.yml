@@ -14,7 +14,7 @@ environment:
       public key, not a secret.
 category: bitcoin
 name: Jade PIN Oracle
-version: "4ee0e8a-1"
+version: "4ee0e8a-2"
 tagline: Your own blind PIN oracle for Blockstream Jade
 icon: https://raw.githubusercontent.com/Flashbulb44/my-umbrel-apps/main/mine-jade-pin/icon.png
 description: >-
@@ -34,7 +34,10 @@ description: >-
   hobbesd/SimpleJadePinServer commit 4ee0e8a, a fork of
   Filiprogrammer/SimpleJadePinServer, with a patch that refuses to replace
   a missing key.
-releaseNotes: ""
+releaseNotes: >-
+  Same server code (commit 4ee0e8a). The image now uses the newer Python
+  base image on Alpine 3.25.1, which fixes 7 known krb5-libs
+  vulnerabilities. Your key and PIN records are kept.
 developer: hobbesd and Filiprogrammer
 website: https://github.com/hobbesd/SimpleJadePinServer
 dependencies: []
