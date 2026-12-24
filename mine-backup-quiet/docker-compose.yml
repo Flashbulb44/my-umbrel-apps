@@ -1,0 +1,56 @@
+version: "3.7"
+
+services:
+  quiet:
+    image: alpine:3.22
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      # Empty = only show notifications, clear nothing
+      HDD_NOTIFICATION: ""
+    volumes:
+      - /home/umbrel/umbrel/secrets/auth/system-token:/run/system-token:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache curl jq busybox-extras >/dev/null || { echo "could not install packages"; sleep 60; exit 1; }
+        trap 'exit 0' TERM INT
+
+        API=http://localhost/trpc
+        umask 077
+        printf 'Authorization: Bearer %s' "$$(cat /run/system-token)" > /tmp/auth
+        mkdir -p /www
+        busybox-extras httpd -p 8746 -h /www
+        last="never"
+
+        page() {
+          printf '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Backup Quiet</title><body style="font-family:sans-serif;max-width:40em;margin:2em auto;padding:0 1em;background:#111;color:#eee"><h1>Backup Quiet</h1><p>Status: <b>%s</b></p><p>Last cleared: %s</p><p>Notifications at last check:</p><ul>%s</ul><p style="color:#999">Checked %s</p></body>' "$$1" "$$last" "$$2" "$$(date)" > /www/index.html
+        }
+
+        while true; do
+          if ! list=$$(curl -fsS -m 20 -H @/tmp/auth "$$API/notifications.get"); then
+            page "Could not read notifications, see app logs" ""
+            sleep 60 & wait $$!
+            exit 1
+          fi
+
+          items=$$(printf '%s' "$$list" | jq -r '.result.data[] | "<li><code>" + (tostring | @html) + "</code></li>"')
+
+          if [ -z "$$HDD_NOTIFICATION" ]; then
+            status="Look-only mode, nothing is cleared"
+          else
+            status="ON"
+            if printf '%s' "$$list" | jq -e --arg n "$$HDD_NOTIFICATION" 'any(.result.data[]; . == $$n)' >/dev/null; then
+              if jq -n --arg n "$$HDD_NOTIFICATION" '$$n' | curl -fsS -m 20 -H @/tmp/auth -H 'Content-Type: application/json' --data-binary @- "$$API/notifications.clear" >/dev/null; then
+                last="$$(date)"
+                echo "Cleared HDD warning $$last"
+              else
+                status="Found the HDD warning but could not clear it, see app logs"
+              fi
+            fi
+          fi
+
+          page "$$status" "$$items"
+          sleep 60 & wait $$!
+        done
