@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mine-backup-quiet
 category: automation
 name: Backup Quiet
-version: "1.0.1"
+version: "1.1"
 tagline: Hides the backup warning for a drive that isn't always plugged in
 icon: https://raw.githubusercontent.com/Flashbulb44/my-umbrel-apps/main/mine-backup-quiet/icon.svg
 description: >-
