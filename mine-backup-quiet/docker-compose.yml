@@ -8,7 +8,7 @@ services:
     stop_grace_period: 15s
     environment:
       # Empty = only show notifications, clear nothing
-      HDD_NOTIFICATION: ""
+      HDD_NOTIFICATION: "backups-failing:a4898046"
     volumes:
       - /home/umbrel/umbrel/secrets/auth/system-token:/run/system-token:ro
     entrypoint: ["/bin/sh", "-c"]
