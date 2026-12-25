@@ -52,5 +52,5 @@ services:
           fi
 
           page "$$status" "$$items"
-          sleep 60 & wait $$!
+          sleep 3600 & wait $$!
         done

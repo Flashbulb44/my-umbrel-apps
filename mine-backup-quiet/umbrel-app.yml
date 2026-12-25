@@ -2,13 +2,13 @@ manifestVersion: 1.1
 id: mine-backup-quiet
 category: automation
 name: Backup Quiet
-version: "1.1"
+version: "1.2"
 tagline: Hides the backup warning for a drive that isn't always plugged in
 icon: https://raw.githubusercontent.com/Flashbulb44/my-umbrel-apps/main/mine-backup-quiet/icon.svg
 description: >-
   My backup HDD is only plugged in now and then, so umbrelOS keeps warning
   that its backup couldn't run. This app checks the notifications every
-  minute and clears only the one set in HDD_NOTIFICATION. All other warnings,
+  hour and clears only the one set in HDD_NOTIFICATION. All other warnings,
   including those for my SSD backup, are left alone. While HDD_NOTIFICATION
   is empty, it only shows notifications and clears nothing. Requires umbrelOS
   with the file /home/umbrel/umbrel/secrets/auth/system-token.
